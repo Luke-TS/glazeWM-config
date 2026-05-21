@@ -1,0 +1,236 @@
+# GlazeWM config — converted from i3 config
+# Place at: %USERPROFILE%\.glaze-wm\config.yaml
+#
+# NOTES:
+#   - Mod key is Alt (matching your i3 Mod1)
+#   - Workspaces 1-4 → first monitor, 5-7 → second, 8-10 → third
+#   - Monitor order (1/2/3) matches your DP-1-0 / HDMI-1 / eDP-1
+#     Adjust bind_to_monitor indices if GlazeWM picks them up in a different order.
+#     You can check the order with: glazewm query monitors
+#   - Volume control uses nircmd.exe (free util): https://www.nirsoft.net/utils/nircmd.html
+#   - For brightness, adjust the PowerShell script path to match your setup
+#   - Alt+Space (focus mode toggle) has no GlazeWM equivalent — omitted
+#   - Alt+A (focus parent) has no GlazeWM equivalent — omitted
+#   - Rofi replaced by Flow Launcher (https://www.flowlauncher.com)
+#     Change the Alt+D exec if you use PowerToys Run or another launcher
+
+general:
+  # Startup commands (equivalent to i3's exec_always)
+  # Add any programs you want auto-launched here
+  startup_commands:
+    # Zebar status bar — install from https://github.com/glzr-io/zebar
+    # Replace with your Zebar startup command or remove if using YASB
+    - 'shell-exec zebar'
+
+  # Focus window on cursor hover
+  focus_follows_cursor: false
+  cursor_follows_focus: false
+
+gaps:
+  scale_with_dpi: true
+  inner_gap: '10px'
+  outer_gap:
+    top: '-4px'
+    right: '-4px'
+    bottom: '-4px'
+    left: '-4px'
+
+focus_borders:
+  active:
+    enabled: true
+    color: '#285577'
+  inactive:
+    enabled: true
+    color: '#222222'
+
+# Disable the built-in bar — using Zebar or YASB instead (equivalent to polybar)
+# Set enabled: true and configure here if you want the built-in bar
+bar:
+  enabled: false
+
+workspaces:
+  - name: '1'
+    bind_to_monitor: 1
+  - name: '2'
+    bind_to_monitor: 1
+  - name: '3'
+    bind_to_monitor: 1
+  - name: '4'
+    bind_to_monitor: 1
+  - name: '5'
+    bind_to_monitor: 1
+  - name: '6'
+    bind_to_monitor: 2
+  - name: '7'
+    bind_to_monitor: 2
+  - name: '8'
+    bind_to_monitor: 2
+  - name: '9'
+    bind_to_monitor: 2
+  - name: '10'
+    bind_to_monitor: 2
+
+window_rules:
+  # Float opencv/display windows (equivalent to your for_window [class="opencv"] rules)
+  # GlazeWM matches on process name rather than X11 class
+  - commands: ['set-floating']
+    match:
+      - window_process: { regex: 'opencv|display|cv2' }
+  # Common system windows that should always float
+  - commands: ['set-floating']
+    match:
+      - window_title: { regex: 'Picture.in.Picture' }
+  # Ignore taskbar and other shell windows
+  - commands: ['ignore']
+    match:
+      - window_process: { equals: 'SearchHost' }
+      - window_process: { equals: 'StartMenuExperienceHost' }
+      - window_process: { equals: 'Taskmgr' }
+        window_title: { not_equals: '' }
+
+keybindings:
+  # ---------------------------------------------------------------------------
+  # Focus (hjkl + arrow keys)
+  # ---------------------------------------------------------------------------
+  - bindings: ['Alt+H', 'Alt+Left']
+    commands: ['focus --direction left']
+  - bindings: ['Alt+J', 'Alt+Down']
+    commands: ['focus --direction down']
+  - bindings: ['Alt+K', 'Alt+Up']
+    commands: ['focus --direction up']
+  - bindings: ['Alt+L', 'Alt+Right']
+    commands: ['focus --direction right']
+
+  # ---------------------------------------------------------------------------
+  # Move focused window (hjkl + arrow keys)
+  # ---------------------------------------------------------------------------
+  - bindings: ['Alt+Shift+H', 'Alt+Shift+Left']
+    commands: ['move --direction left']
+  - bindings: ['Alt+Shift+J', 'Alt+Shift+Down']
+    commands: ['move --direction down']
+  - bindings: ['Alt+Shift+K', 'Alt+Shift+Up']
+    commands: ['move --direction up']
+  - bindings: ['Alt+Shift+L', 'Alt+Shift+Right']
+    commands: ['move --direction right']
+
+  # ---------------------------------------------------------------------------
+  # Switch workspace (Alt+1-0)
+  # ---------------------------------------------------------------------------
+  - bindings: ['Alt+1']
+    commands: ['focus --workspace 1']
+  - bindings: ['Alt+2']
+    commands: ['focus --workspace 2']
+  - bindings: ['Alt+3']
+    commands: ['focus --workspace 3']
+  - bindings: ['Alt+4']
+    commands: ['focus --workspace 4']
+  - bindings: ['Alt+5']
+    commands: ['focus --workspace 5']
+  - bindings: ['Alt+6']
+    commands: ['focus --workspace 6']
+  - bindings: ['Alt+7']
+    commands: ['focus --workspace 7']
+  - bindings: ['Alt+8']
+    commands: ['focus --workspace 8']
+  - bindings: ['Alt+9']
+    commands: ['focus --workspace 9']
+  - bindings: ['Alt+0']
+    commands: ['focus --workspace 10']
+
+  # ---------------------------------------------------------------------------
+  # Move window to workspace (Alt+Shift+1-0)
+  # ---------------------------------------------------------------------------
+  - bindings: ['Alt+Shift+1']
+    commands: ['move --workspace 1', 'focus --workspace 1']
+  - bindings: ['Alt+Shift+2']
+    commands: ['move --workspace 2', 'focus --workspace 2']
+  - bindings: ['Alt+Shift+3']
+    commands: ['move --workspace 3', 'focus --workspace 3']
+  - bindings: ['Alt+Shift+4']
+    commands: ['move --workspace 4', 'focus --workspace 4']
+  - bindings: ['Alt+Shift+5']
+    commands: ['move --workspace 5', 'focus --workspace 5']
+  - bindings: ['Alt+Shift+6']
+    commands: ['move --workspace 6', 'focus --workspace 6']
+  - bindings: ['Alt+Shift+7']
+    commands: ['move --workspace 7', 'focus --workspace 7']
+  - bindings: ['Alt+Shift+8']
+    commands: ['move --workspace 8', 'focus --workspace 8']
+  - bindings: ['Alt+Shift+9']
+    commands: ['move --workspace 9', 'focus --workspace 9']
+  - bindings: ['Alt+Shift+0']
+    commands: ['move --workspace 10', 'focus --workspace 10']
+
+  # ---------------------------------------------------------------------------
+  # Launch terminal (kitty)
+  # ---------------------------------------------------------------------------
+  - bindings: ['Alt+Return']
+    commands: ['shell-exec kitty']
+
+  # ---------------------------------------------------------------------------
+  # Close focused window (Alt+X)
+  # ---------------------------------------------------------------------------
+  - bindings: ['Alt+X']
+    commands: ['close']
+
+  # ---------------------------------------------------------------------------
+  # App launcher — Flow Launcher
+  # Change to 'shell-exec powertoys' or your preferred launcher
+  # ---------------------------------------------------------------------------
+  - bindings: ['Alt+D']
+    commands: ['shell-exec Flow.Launcher.exe']
+
+  # ---------------------------------------------------------------------------
+  # Toggle fullscreen
+  # ---------------------------------------------------------------------------
+  - bindings: ['Alt+F']
+    commands: ['toggle-fullscreen']
+
+  # ---------------------------------------------------------------------------
+  # Toggle floating / tiling
+  # ---------------------------------------------------------------------------
+  - bindings: ['Alt+Shift+Space']
+    commands: ['toggle-floating --centered']
+
+  # ---------------------------------------------------------------------------
+  # Toggle tiling direction (horizontal/vertical split)
+  # Closest equivalent to Alt+V (split vertical) in i3
+  # ---------------------------------------------------------------------------
+  - bindings: ['Alt+V']
+    commands: ['toggle-tiling-direction']
+
+  # ---------------------------------------------------------------------------
+  # Reload config (Alt+Shift+C and Alt+Shift+R)
+  # ---------------------------------------------------------------------------
+  - bindings: ['Alt+Shift+C', 'Alt+Shift+R']
+    commands: ['reload-config']
+
+  # ---------------------------------------------------------------------------
+  # Exit GlazeWM (Alt+Shift+E)
+  # ---------------------------------------------------------------------------
+  - bindings: ['Alt+Shift+E']
+    commands: ['wm-exit']
+
+  # ---------------------------------------------------------------------------
+  # Enter resize mode (Alt+R)
+  # ---------------------------------------------------------------------------
+  - bindings: ['Alt+R']
+    commands: ['wm-enable-binding-mode --name resize']
+
+# ---------------------------------------------------------------------------
+# Resize binding mode (equivalent to i3's resize mode block)
+# ---------------------------------------------------------------------------
+binding_modes:
+  - name: 'resize'
+    keybindings:
+      - bindings: ['H', 'Left']
+        commands: ['resize --direction left --amount 10%']
+      - bindings: ['L', 'Right']
+        commands: ['resize --direction right --amount 10%']
+      - bindings: ['K', 'Up']
+        commands: ['resize --direction up --amount 10%']
+      - bindings: ['J', 'Down']
+        commands: ['resize --direction down --amount 10%']
+      # Exit resize mode
+      - bindings: ['Escape', 'Return', 'Alt+R']
+        commands: ['wm-disable-binding-mode --name resize']
