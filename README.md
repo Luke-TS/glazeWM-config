@@ -1,0 +1,1 @@
+# glazeWM-config
